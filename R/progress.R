@@ -185,18 +185,16 @@ Progress <- R6::R6Class("Progress",
       )
 
       invisible(self)
-    },
-
-    finalize = function() {
-      if (!is.null(self$progress_location)) {
-        if (inherits(self$progress_location, "kpblogfile")) {
-          close.connection(self$progress_location)
-        }
-      }
-
     }
 
-  )
+  ),
+  private = list(finalize = function() {
+    if (!is.null(self$progress_location)) {
+      if (inherits(self$progress_location, "kpblogfile")) {
+        close.connection(self$progress_location)
+      }
+    }
+  })
 )
 
 cat_line <- function(file = NULL, ...) {
